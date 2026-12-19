@@ -17,7 +17,7 @@
 # 构建时这一层全部命中缓存。COPY 会保留源文件 mtime —— 它们早于桩层的
 # 编译时刻，cargo 的增量判断会误判「没变」而跳过重编，所以真源码层先
 # find touch 再编。
-FROM rust:1-bookworm AS builder
+FROM docker.io/library/debian:bookworm-slim
 WORKDIR /build
 
 # 可选：容器内 cargo 拉取 crates.io 走宿主代理（按需传入，默认不用）：
